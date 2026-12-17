@@ -111,6 +111,12 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		private void SuspensionMonitor_SuspensionDetected()
 		{
+			if (Settings.Security.KioskMode == KioskMode.None)
+			{
+				Logger.Info("Ignoring suspension detection without kiosk mode.");
+				return;
+			}
+
 			if (coordinator.RequestSessionLock())
 			{
 				Logger.Warn("Application has been suspended!");
@@ -163,6 +169,11 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		private void VerifyApplicationIntegrity()
 		{
+			if (Settings.Security.KioskMode == KioskMode.None)
+			{
+				return;
+			}
+
 			Logger.Info($"Attempting to verify application integrity...");
 
 			if (IntegrityModule.TryVerifyApplicationIntegrity(out var isValid))
@@ -177,6 +188,11 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		private void VerifyRuntimeIntegrity()
 		{
+			if (Settings.Security.KioskMode == KioskMode.None)
+			{
+				return;
+			}
+
 			Logger.Debug("Attempting to verify runtime integrity...");
 
 			if (IntegrityModule.TryVerifyRuntimeIntegrity(out var violations))
@@ -191,6 +207,11 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		private void VerifySessionIntegrity()
 		{
+			if (Settings.Security.KioskMode == KioskMode.None)
+			{
+				return;
+			}
+
 			var hasQuitPassword = !string.IsNullOrEmpty(Settings.Security.QuitPasswordHash);
 
 			if (hasQuitPassword && Settings.Security.VerifySessionIntegrity)

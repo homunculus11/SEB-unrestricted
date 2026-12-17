@@ -62,6 +62,9 @@ Suspension and integrity lock monitoring is disabled in this normal-desktop
 mode. On the test machine, suspension monitoring had incorrectly opened a red
 lock screen during ordinary desktop use. The in-app Quit password validation
 is independent of that monitor and remains enabled.
+The shared lock-screen path now also ignores any remaining lock request in
+normal-desktop mode, including a request from SEB Server. Kiosk-mode sessions
+retain their normal lock-screen behavior.
 
 The Release client and runtime are packaged locally; no installer has been
 made. The current local smoke test confirmed that Moodle's login rendered in

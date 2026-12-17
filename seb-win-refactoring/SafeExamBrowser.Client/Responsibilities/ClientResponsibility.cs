@@ -12,6 +12,7 @@ using SafeExamBrowser.Core.Contracts.ResponsibilityModel;
 using SafeExamBrowser.I18n.Contracts;
 using SafeExamBrowser.Logging.Contracts;
 using SafeExamBrowser.Settings;
+using SafeExamBrowser.Settings.Security;
 using SafeExamBrowser.UserInterface.Contracts.MessageBox;
 using SafeExamBrowser.UserInterface.Contracts.Windows.Data;
 
@@ -70,6 +71,12 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		protected LockScreenResult ShowLockScreen(string message, string title, IEnumerable<LockScreenOption> options)
 		{
+			if (Settings.Security.KioskMode == KioskMode.None)
+			{
+				Logger.Warn("Ignoring a lock-screen request in normal desktop mode.");
+				return new LockScreenResult { Canceled = true };
+			}
+
 			Logger.Info("Showing lock screen...");
 
 			PauseActivators();

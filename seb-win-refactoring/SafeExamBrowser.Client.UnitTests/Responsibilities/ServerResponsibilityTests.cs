@@ -6,6 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using SafeExamBrowser.Client.Contracts;
@@ -15,6 +16,11 @@ using SafeExamBrowser.Core.Contracts.ResponsibilityModel;
 using SafeExamBrowser.I18n.Contracts;
 using SafeExamBrowser.Logging.Contracts;
 using SafeExamBrowser.Server.Contracts;
+using SafeExamBrowser.Settings;
+using SafeExamBrowser.Settings.Security;
+using SafeExamBrowser.Settings.UserInterface;
+using SafeExamBrowser.UserInterface.Contracts;
+using SafeExamBrowser.UserInterface.Contracts.Windows.Data;
 
 namespace SafeExamBrowser.Client.UnitTests.Responsibilities
 {
@@ -47,6 +53,22 @@ namespace SafeExamBrowser.Client.UnitTests.Responsibilities
 
 			sut = new ServerResponsibility(context, coordinator.Object, logger.Object, text.Object);
 			sut.Assume(ClientTask.RegisterEvents);
+		}
+
+		[TestMethod]
+		public void Server_MustNotShowLockScreenWithoutKioskMode()
+		{
+			var uiFactory = new Mock<IUserInterfaceFactory>();
+			context.Settings = new AppSettings();
+			context.Settings.Security.KioskMode = KioskMode.None;
+			context.UserInterfaceFactory = uiFactory.Object;
+			coordinator.Setup(c => c.RequestSessionLock()).Returns(true);
+
+			server.Raise(s => s.LockScreenRequested += null, "test");
+
+			uiFactory.Verify(f => f.CreateLockScreen(
+				It.IsAny<string>(), It.IsAny<string>(), It.IsAny<IEnumerable<LockScreenOption>>(), It.IsAny<LockScreenSettings>()), Times.Never);
+			coordinator.Verify(c => c.ReleaseSessionLock(), Times.Once);
 		}
 
 		[TestMethod]
