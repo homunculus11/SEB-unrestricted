@@ -1,0 +1,28 @@
+{
+  "archive_name": "SEB-Unrestricted-Desktop.tar.gz",
+  "root_folder": "SEB-Unrestricted-Desktop",
+  "archive_size": 3866113688,
+  "archive_sha256": "1b939994c8cf7a4b7c257b42b7c29ec4fedfb3b20ce3f1516e234a7d665718c1",
+  "parts": [
+    {
+      "name": "SEB-Unrestricted-Desktop.tar.gz.part001",
+      "size": 1073741824,
+      "sha256": "e043ebe92fc7fe9574ad70d52e598db6b072569f4c8aa9de7f10ed0f9c91fc84"
+    },
+    {
+      "name": "SEB-Unrestricted-Desktop.tar.gz.part002",
+      "size": 1073741824,
+      "sha256": "66a3273f32a7062c0c3c0cbfac9d30baa1c8b8ee2942d4e0823576ac369f727b"
+    },
+    {
+      "name": "SEB-Unrestricted-Desktop.tar.gz.part003",
+      "size": 1073741824,
+      "sha256": "76418e6ac4fd8e603665a59d823e0e20254f84cc146678cf64087d99653b34d0"
+    },
+    {
+      "name": "SEB-Unrestricted-Desktop.tar.gz.part004",
+      "size": 644888216,
+      "sha256": "3a0f8999b7b045edc530b874f646728695d50a502672845a65e4545798f52066"
+    }
+  ]
+}
